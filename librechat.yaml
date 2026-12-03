@@ -1,6 +1,14 @@
+# LibreChat Configuration File (v1.3.19)
 version: 1.3.19
 cache: true
 
+# Chat Projects limits
+projects:
+  maxFiles: 50
+  maxInstructionsLength: 16000
+  maxDescriptionLength: 1000
+
+# Interface & Features
 interface:
   customWelcome: 'Welcome to LibreChat! Enjoy your experience.'
   fileSearch: true
@@ -14,28 +22,67 @@ interface:
     public: false
   bookmarks: true
   multiConvo: true
+  artifactUndocking: true
+  sideChat: true
+  sessionRail: true
+  sessionRailAutoOpen: true
   agents:
     use: true
     create: true
     share: false
     public: false
+  peoplePicker:
+    users: true
+    groups: true
+    roles: true
+  marketplace:
+    use: false
+  fileCitations: true
+  feedback: true
 
+# Registration settings
 registration:
   socialLogins: ['github', 'google', 'discord', 'openid', 'facebook', 'apple', 'saml']
 
+# Endpoints Configuration
 endpoints:
+  agents:
+    disableBuilder: false
+    recursionLimit: 50
+    maxRecursionLimit: 100
+    capabilities:
+      - 'deferred_tools'
+      - 'execute_code'
+      - 'file_search'
+      - 'web_search'
+      - 'artifacts'
+      - 'subagents'
+      - 'actions'
+      - 'context'
+      - 'skills'
+      - 'memory'
+      - 'ask_user_question'
+      - 'tools'
+      - 'ocr'
+
   custom:
     - name: 'Poe'
       apiKey: '${POE_API_KEY}'
       baseURL: 'https://api.poe.com/v1'
       models:
         default:
+          - 'Gemini-4-Hydrogen'
           - 'Claude-Sonnet-4.6'
           - 'GPT-4o'
-          - 'Gemini-2.5-Pro'
+          - 'DeepSeek-R1'
+          # 圖像生成模型（輸入英文 Prompt 出圖）
+          - 'GPT-Image-1'
+          - 'FLUX-pro-1.1'
+          - 'Imagen-3'
+          - 'Ideogram-v2'
         fetch: false
       titleConvo: true
-      titleModel: 'current_model'
+      titleModel: 'Gemini-4-Hydrogen'
       dropParams:
         - 'stop'
         - 'user'
