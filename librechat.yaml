@@ -1,0 +1,44 @@
+version: 1.3.19
+cache: true
+
+interface:
+  customWelcome: 'Welcome to LibreChat! Enjoy your experience.'
+  fileSearch: true
+  modelSelect: true
+  parameters: true
+  presets: true
+  prompts:
+    use: true
+    create: true
+    share: false
+    public: false
+  bookmarks: true
+  multiConvo: true
+  agents:
+    use: true
+    create: true
+    share: false
+    public: false
+
+registration:
+  socialLogins: ['github', 'google', 'discord', 'openid', 'facebook', 'apple', 'saml']
+
+endpoints:
+  custom:
+    - name: 'Poe'
+      apiKey: '${POE_API_KEY}'
+      baseURL: 'https://api.poe.com/v1'
+      models:
+        default:
+          - 'Claude-Sonnet-4.6'
+          - 'GPT-4o'
+          - 'Gemini-2.5-Pro'
+        fetch: false
+      titleConvo: true
+      titleModel: 'current_model'
+      dropParams:
+        - 'stop'
+        - 'user'
+        - 'frequency_penalty'
+        - 'presence_penalty'
+      modelDisplayLabel: 'Poe'
